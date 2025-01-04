@@ -35,7 +35,7 @@
 
   async function share() {
     const squares = new Array(currentQuestion.word.length).fill("🟩").join("");
-    await navigator.share({title: `Hannah's Game #${dayOfYear}`, text: `${currentQuestion.emoji} ${squares}`});
+    await navigator.share({text: `Hannah's Game #${dayOfYear}\n${currentQuestion.emoji} ${squares}`});
   }
 
   function reset() {
