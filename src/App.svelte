@@ -48,10 +48,13 @@
 </script>
 
 <main>
-  <label class="show-hints">
-    Show Hints
-    <input type="checkbox" switch bind:checked={showHints}/>
-  </label>
+  <header>
+    <!--    <img src="/icon.svg" alt="Hannah" height="64">-->
+    <label class="show-hints">
+      Show Hints
+      <input type="checkbox" switch bind:checked={showHints}/>
+    </label>
+  </header>
 
   <div class="game-wrapper">
     <Question question={currentQuestion} {answer}/>
@@ -95,14 +98,25 @@
     grid-template-rows: min-content 1fr min-content;
   }
 
+  header {
+    padding-block: 2em;
+    padding-inline: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    img {
+      border-radius: 12px;
+    }
+  }
+
   .show-hints {
     display: flex;
     justify-content: flex-end;
+    align-items: center;
     gap: 0.5em;
     font-family: var(--font);
     font-weight: 600;
-    padding-block: 2em;
-    padding-inline: 1em;
   }
 
   .game-wrapper {

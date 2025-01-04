@@ -56,7 +56,8 @@
 
   .key {
     font-family: var(--font);
-    background: #f1f5f9;
+    background-color: light-dark(#F2F2F7, #48484A);
+    color: light-dark(black, white);
     border: none;
     padding: 0.5em;
     border-radius: 8px;

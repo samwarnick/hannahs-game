@@ -52,7 +52,7 @@
   }
 
   .answer-block-wrapper {
-    background: #f1f5f9;
+    background-color: light-dark(#F2F2F7, #48484A);
     border-radius: 12px;
     position: relative;
     font-size: 60px;
