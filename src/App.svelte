@@ -1,6 +1,7 @@
 <script lang="ts">
   import Keyboard from "./lib/Keyboard.svelte";
   import Question from "./lib/Question.svelte";
+  import {Confetti} from "svelte-confetti";
   import {QUESTIONS} from "./lib/questions";
   import {getDayOfYear} from "./dates";
 
@@ -71,6 +72,22 @@
 
   <Keyboard {keyPressed} {hintCharacters}/>
 </main>
+
+<div style="
+ position: fixed;
+ top: -50px;
+ left: 0;
+ height: 100vh;
+ width: 100vw;
+ display: flex;
+ justify-content: center;
+ overflow: hidden;
+ pointer-events: none;">
+  {#if gameState === "completed" }
+    <Confetti x={[-5, 5]} y={[0, 0.1]} delay={[0, 2000]} infinite duration={5000} amount={400} fallDistance="100vh"
+              colorArray={["var(--orange)", "var(--green)", "var(--yellow)", "var(--cyan)", "var(--purple)", "var(--pink)"]}/>
+  {/if}
+</div>
 
 <style>
   main {
