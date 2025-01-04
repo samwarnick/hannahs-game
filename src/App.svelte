@@ -1,0 +1,141 @@
+<script lang="ts">
+  import Keyboard from "./lib/Keyboard.svelte";
+  import Question from "./lib/Question.svelte";
+  import {QUESTIONS} from "./lib/questions";
+  import {getDayOfYear} from "./dates";
+
+  let dayOfYear = getDayOfYear();
+  let currentQuestion = QUESTIONS[dayOfYear];
+  let answer: string[] = $state([]);
+  let showHints: boolean = $state(false);
+  let rotated: boolean = $state(false);
+  let gameState: "in-progress" | "completed" | "incorrect" = $derived.by(() => {
+    if (currentQuestion.word === answer.join("")) {
+      return "completed";
+    } else if (currentQuestion.word.length === answer.length) {
+      return "incorrect";
+    } else {
+      return "in-progress";
+    }
+  });
+  let wordArray = currentQuestion.word.split("");
+  let hintCharacters: string[] = $derived(showHints ? wordArray : []);
+
+  function keyPressed(key: string) {
+    if (gameState === "completed") {
+      return;
+    }
+    if (key !== "del" && answer.length < currentQuestion.word.length) {
+      answer.push(key);
+    } else if (key === "del") {
+      answer.pop();
+    }
+  }
+
+  async function share() {
+    const squares = new Array(currentQuestion.word.length).fill("🟩").join("");
+    await navigator.share({title: `Hannah's Game #${dayOfYear}`, text: `${currentQuestion.emoji} ${squares}`});
+  }
+
+  function reset() {
+    rotated = true;
+    setTimeout(() => {
+      rotated = false;
+    }, 500)
+    answer = []
+  }
+</script>
+
+<main>
+  <label class="show-hints">
+    Show Hints
+    <input type="checkbox" switch bind:checked={showHints}/>
+  </label>
+
+  <div class="game-wrapper">
+    <Question question={currentQuestion} {answer}/>
+    <div class="completion" style:opacity={gameState === "completed" ? 1 : 0}>
+      <p>Good Job!</p>
+      <div class="actions">
+        {#if !!navigator.canShare}
+          <button aria-label="Share" onclick={share}>
+            <span class="icon share-icon"></span>
+          </button>
+        {/if}
+        <button aria-label="Try Again" onclick={reset} class:rotated={rotated}>
+          <span class="icon undo-icon"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <Keyboard {keyPressed} {hintCharacters}/>
+</main>
+
+<style>
+  main {
+    display: grid;
+    grid-template-rows: min-content 1fr min-content;
+  }
+
+  .show-hints {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5em;
+    font-family: var(--font);
+    font-weight: 600;
+    padding-block: 2em;
+    padding-inline: 1em;
+  }
+
+  .game-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .completion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 60px;
+    line-height: 1;
+    font-weight: 900;
+    transition: opacity 300ms ease-in;
+
+    p {
+      margin: 0;
+      margin-block: 40px;
+      background: linear-gradient(
+              90deg,
+              var(--cyan),
+              var(--purple),
+              var(--pink),
+              var(--orange)
+      );
+      color: transparent;
+      background-clip: text;
+    }
+
+    button {
+      font-size: 40px;
+      border: none;
+      background: none;
+      rotate: 0;
+      transition: rotate 500ms ease-in, scale 200ms ease-out;
+
+      &:active {
+        scale: 0.8;
+      }
+
+      &.rotated {
+        rotate: -720deg;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 64px;
+  }
+</style>

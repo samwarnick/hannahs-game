@@ -1,0 +1,101 @@
+<script lang="ts">
+  const keyRows = [
+    ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
+    ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
+    ["z", "x", "c", "v", "b", "n", "m", "del"],
+  ];
+
+  interface Props {
+    keyPressed: (key: string) => void;
+    hintCharacters?: string[];
+  }
+
+  const {keyPressed, hintCharacters = []}: Props = $props();
+</script>
+
+<div class="keyboard">
+  {#each keyRows as row}
+    <div class="row">
+      {#each row as key}
+        <button
+                class="key"
+                class:hint={hintCharacters.includes(key)}
+                class:wide={key === "del"}
+                onclick={() => {
+            keyPressed(key);
+          }}>
+          {#if key === 'del'}
+            <span class="icon backspace-icon"></span>
+          {:else}
+            {key}
+          {/if}
+        </button
+        >
+      {/each}
+    </div>
+  {/each}
+</div>
+
+<style>
+  .keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 16px;
+    container: keyboard / inline-size;
+    max-width: 450px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .key {
+    font-family: var(--font);
+    background: #f1f5f9;
+    border: none;
+    padding: 0.5em;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 4cqw;
+    height: 10cqw;
+    width: 8cqw;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 200ms ease-in;
+    position: relative;
+
+    &:active {
+      scale: 0.8;
+    }
+
+    &.wide {
+      width: 11cqw;
+    }
+
+    &.hint {
+      color: #16a34a;
+      background: #bbf7d0;
+
+      &:after {
+        opacity: 1;
+      }
+    }
+
+    &:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid #4ade80;
+      border-radius: 8px;
+      opacity: 0;
+      transition: all 200ms ease-in;
+    }
+  }
+</style>

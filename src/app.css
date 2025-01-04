@@ -1,0 +1,59 @@
+:root {
+    --backspace-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m10 15l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M4 16.8v-5.348c0-.534 0-.801.065-1.05c.058-.22.152-.429.28-.617c.145-.213.346-.39.748-.741l4.801-4.202c.746-.652 1.119-.978 1.538-1.102c.37-.11.765-.11 1.135 0c.42.124.794.45 1.54 1.104l4.8 4.2c.403.352.603.528.748.74a2 2 0 0 1 .28.618c.065.248.065.516.065 1.05v5.352c0 1.118 0 1.677-.218 2.105a2 2 0 0 1-.874.873c-.428.218-.986.218-2.104.218H7.197c-1.118 0-1.678 0-2.105-.218a2 2 0 0 1-.874-.873C4 18.48 4 17.92 4 16.8'/%3E%3C/svg%3E");
+    --share-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m9 6l3-3m0 0l3 3m-3-3v10m-5-3c-.932 0-1.398 0-1.765.152a2 2 0 0 0-1.083 1.083C4 11.602 4 12.068 4 13v4.8c0 1.12 0 1.68.218 2.108a2 2 0 0 0 .874.874c.427.218.987.218 2.105.218h9.607c1.118 0 1.677 0 2.104-.218c.376-.192.682-.498.874-.874c.218-.428.218-.987.218-2.105V13c0-.932 0-1.398-.152-1.765a2 2 0 0 0-1.083-1.083C18.398 10 17.932 10 17 10'/%3E%3C/svg%3E");
+    --undo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M10 8H5V3m.291 13.357a8 8 0 1 0 .188-8.991'/%3E%3C/svg%3E");
+    --cyan: #32ade6;
+    --purple: #af52de;
+    --orange: #ff9500;
+    --pink: #ff2d54;
+    --yellow: #ffcc00;
+    --green: #34c759;
+    --mint: #00c7bd;
+    --indigo: #5856d6;
+    --font: ui-rounded, system-ui, sans-serif;
+}
+
+html {
+    font-family: var(--font);
+}
+
+body {
+    margin: 0;
+}
+
+#app {
+    min-height: 100dvh;
+    display: grid;
+}
+
+.icon {
+    display: inline-block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    background: var(--icon-background);
+    -webkit-mask-image: var(--svg);
+    mask-image: var(--svg);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.share-icon {
+    --svg: var(--share-icon);
+    --icon-background: linear-gradient(45deg, var(--orange), var(--pink), var(--yellow));
+    --icon-size: 48px;
+}
+
+.undo-icon {
+    --svg: var(--undo-icon);
+    --icon-background: linear-gradient(135deg, var(--green), var(--mint), var(--indigo));
+    --icon-size: 48px;
+}
+
+.backspace-icon {
+    --svg: var(--backspace-icon);
+    rotate: 270deg;
+    --icon-background: currentcolor;
+    --icon-size: 24px;
+}

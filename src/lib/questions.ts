@@ -1,0 +1,41 @@
+export interface Question {
+  emoji: string;
+  word: string;
+}
+
+export const QUESTIONS: Question[] = [
+  { emoji: "🦊", word: "fox" },
+  { emoji: "🐶", word: "dog" },
+  { emoji: "🐱", word: "cat" },
+  { emoji: "🐭", word: "mouse" },
+  { emoji: "🐻", word: "bear" },
+  { emoji: "🐼", word: "panda" },
+  { emoji: "🐯", word: "tiger" },
+  { emoji: "🦁", word: "lion" },
+  { emoji: "🐠", word: "fish" },
+  { emoji: "🌒", word: "moon" },
+  { emoji: "🌎", word: "earth" },
+  { emoji: "⭐️", word: "star" },
+  { emoji: "🐳", word: "whale" },
+  { emoji: "🔥", word: "fire" },
+  { emoji: "🐝", word: "bee" },
+  { emoji: "☁️", word: "cloud" },
+  { emoji: "🍎", word: "apple" },
+  { emoji: "🍋", word: "lemon" },
+  { emoji: "🌽", word: "corn" },
+  { emoji: "🥯", word: "bagel" },
+  { emoji: "🥧", word: "pie" },
+  { emoji: "🥄", word: "spoon" },
+  { emoji: "🚗", word: "car" },
+  { emoji: "🚛", word: "truck" },
+  { emoji: "🚲", word: "bike" },
+  { emoji: "⛵️", word: "boat" },
+  { emoji: "🚂", word: "train" },
+  { emoji: "🛩️", word: "plane" },
+  { emoji: "📱", word: "phone" },
+  { emoji: "💵", word: "money" },
+  { emoji: "📖", word: "book" },
+  { emoji: "🧹", word: "broom" },
+  { emoji: "🕰️", word: "clock" },
+  { emoji: "📦", word: "box" },
+];
