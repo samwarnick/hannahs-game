@@ -117,6 +117,7 @@
     gap: 0.5em;
     font-family: var(--font);
     font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .game-wrapper {

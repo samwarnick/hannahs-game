@@ -72,6 +72,8 @@
     align-items: center;
     transition: all 200ms ease-in;
     position: relative;
+    -webkit-user-select: none;
+    user-select: none;
 
     &:active {
       scale: 0.8;

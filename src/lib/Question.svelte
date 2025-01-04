@@ -59,6 +59,8 @@
     line-height: 1;
     font-weight: 900;
     transition: background-color ease 0.3s;
+    -webkit-user-select: none;
+    user-select: none;
 
     .answer-block {
       content: '';

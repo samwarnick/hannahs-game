@@ -16,10 +16,12 @@
 
 html {
     font-family: var(--font);
+    touch-action: none;
 }
 
 body {
     margin: 0;
+    touch-action: none;
 }
 
 #app {
