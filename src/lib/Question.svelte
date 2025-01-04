@@ -23,7 +23,7 @@
           </div>
         {:else if !!answer[i] && answer[i] !== c}
           <div class="answer-block incorrect" transition:fade={{duration: 200}}>
-            <span transition:scale>{c}</span>
+            <span transition:scale>{answer[i]}</span>
           </div>
         {/if}
       </div>
