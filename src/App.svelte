@@ -1,7 +1,7 @@
 <script lang="ts">
   import Keyboard from "./lib/Keyboard.svelte";
   import Question from "./lib/Question.svelte";
-  import {Confetti} from "svelte-confetti";
+  import InfiniteConfetti from "./lib/InfiniteConfetti.svelte";
   import {QUESTIONS} from "./lib/questions";
   import {getDayOfYear} from "./dates";
   import {onMount} from "svelte";
@@ -20,25 +20,26 @@
       return "in-progress";
     }
   });
-  let wordArray = $derived(currentQuestion.word.split(""))
+  let wordArray = $derived(currentQuestion.word.split(""));
   let hintCharacters: string[] = $derived(showHints ? wordArray : []);
 
   $effect(() => {
     if (gameState === "completed") {
-      localStorage.setItem("lastCompleted", String(dayOfYear))
+      localStorage.setItem("lastCompleted", String(dayOfYear));
     }
-  })
+  });
 
   onMount(() => {
     document.addEventListener("visibilitychange", checkForNewQuestion);
-    return () => document.removeEventListener("visibilitychange", checkForNewQuestion);
+    return () =>
+            document.removeEventListener("visibilitychange", checkForNewQuestion);
   });
 
   function checkForNewQuestion() {
     if (document.visibilityState === "visible") {
       let previous = localStorage.getItem("lastCompleted");
       if (previous !== String(dayOfYear)) {
-        currentQuestion = QUESTIONS[dayOfYear]
+        currentQuestion = QUESTIONS[dayOfYear];
       }
     }
   }
@@ -56,15 +57,17 @@
 
   async function share() {
     const squares = new Array(currentQuestion.word.length).fill("🟩").join("");
-    await navigator.share({text: `Hannah's Game #${dayOfYear}\n${currentQuestion.emoji} ${squares}`});
+    await navigator.share({
+      text: `Hannah's Game #${dayOfYear}\n${currentQuestion.emoji} ${squares}`,
+    });
   }
 
   function reset() {
     rotated = true;
     setTimeout(() => {
       rotated = false;
-    }, 500)
-    answer = []
+    }, 500);
+    answer = [];
   }
 </script>
 
@@ -87,7 +90,7 @@
             <span class="icon share-icon"></span>
           </button>
         {/if}
-        <button aria-label="Try Again" onclick={reset} class:rotated={rotated}>
+        <button aria-label="Try Again" onclick={reset} class:rotated>
           <span class="icon undo-icon"></span>
         </button>
       </div>
@@ -97,7 +100,8 @@
   <Keyboard {keyPressed} {hintCharacters}/>
 </main>
 
-<div style="
+<div
+        style="
  position: fixed;
  top: -50px;
  left: 0;
@@ -106,10 +110,26 @@
  display: flex;
  justify-content: center;
  overflow: hidden;
- pointer-events: none;">
-  {#if gameState === "completed" }
-    <Confetti x={[-5, 5]} y={[0, 0.1]} delay={[0, 2000]} infinite duration={5000} amount={400} fallDistance="100vh"
-              colorArray={["var(--orange)", "var(--green)", "var(--yellow)", "var(--cyan)", "var(--purple)", "var(--pink)"]}/>
+ pointer-events: none;"
+>
+  {#if gameState === "completed"}
+    <InfiniteConfetti
+            x={[-5, 5]}
+            y={[0, 0.1]}
+            delay={[0, 2000]}
+            duration={6000}
+            amount={400}
+            fallDistance="100vh"
+            colorArray={[
+        "var(--orange)",
+        "var(--green)",
+        "var(--yellow)",
+        "var(--cyan)",
+        "var(--purple)",
+        "var(--pink)",
+      ]}
+            shapeArray={["", ...wordArray, currentQuestion.emoji]}
+    />
   {/if}
 </div>
 
@@ -175,7 +195,8 @@
       border: none;
       background: none;
       rotate: 0;
-      transition: rotate 500ms ease-in, scale 200ms ease-out;
+      transition: rotate 500ms ease-in,
+      scale 200ms ease-out;
 
       &:active {
         scale: 0.8;
