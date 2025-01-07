@@ -4,9 +4,10 @@
   import {Confetti} from "svelte-confetti";
   import {QUESTIONS} from "./lib/questions";
   import {getDayOfYear} from "./dates";
+  import {onMount} from "svelte";
 
   let dayOfYear = getDayOfYear();
-  let currentQuestion = QUESTIONS[dayOfYear];
+  let currentQuestion = $state(QUESTIONS[dayOfYear]);
   let answer: string[] = $state([]);
   let showHints: boolean = $state(false);
   let rotated: boolean = $state(false);
@@ -19,8 +20,28 @@
       return "in-progress";
     }
   });
-  let wordArray = currentQuestion.word.split("");
+  let wordArray = $derived(currentQuestion.word.split(""))
   let hintCharacters: string[] = $derived(showHints ? wordArray : []);
+
+  $effect(() => {
+    if (gameState === "completed") {
+      localStorage.setItem("lastCompleted", String(dayOfYear))
+    }
+  })
+
+  onMount(() => {
+    document.addEventListener("visibilitychange", checkForNewQuestion);
+    return () => document.removeEventListener("visibilitychange", checkForNewQuestion);
+  });
+
+  function checkForNewQuestion() {
+    if (document.visibilityState === "visible") {
+      let previous = localStorage.getItem("lastCompleted");
+      if (previous !== String(dayOfYear)) {
+        currentQuestion = QUESTIONS[dayOfYear]
+      }
+    }
+  }
 
   function keyPressed(key: string) {
     if (gameState === "completed") {
