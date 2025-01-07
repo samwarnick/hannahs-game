@@ -40,6 +40,7 @@
       let previous = localStorage.getItem("lastCompleted");
       if (previous !== String(dayOfYear)) {
         currentQuestion = QUESTIONS[dayOfYear];
+        answer = [];
       }
     }
   }
