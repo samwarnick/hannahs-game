@@ -38,7 +38,6 @@
       --size: {size}px;
       --color: {getColor()};
       --background-color: {!shape && getColor()};
-      --skew: {randomBetween(-45, 45)}deg,{randomBetween(-45, 45)}deg;
       --rotation-xyz: {randomBetween(-10, 10)}, {randomBetween(
         -10,
         10,
@@ -49,7 +48,6 @@
       --scale: {0.1 * randomBetween(4, 12)};
       --transition-duration: {`calc(${duration}ms * var(--scale))`};
       --transition-delay: {randomBetween(delay[0], delay[1])}ms;
-      --transition-iteration-count: {'infinite'};
       --x-spread: {1 - xSpread}"
       data-content={shape}
     ></div>
@@ -59,15 +57,16 @@
 <style>
   .confetti-holder {
     position: relative;
+    font-weight: 900;
   }
 
   @keyframes rotate {
     0% {
-      transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+      transform: rotate3d(var(--full-rotation));
     }
 
     100% {
-      transform: skew(var(--skew))
+      transform:
         rotate3d(var(--rotation-xyz), calc(var(--rotation-deg) + 360deg));
     }
   }
@@ -109,10 +108,10 @@
     height: calc(var(--size) * var(--scale));
     width: calc(var(--size) * var(--scale));
     animation: translate var(--transition-duration) var(--transition-delay)
-      var(--transition-iteration-count) linear;
-    opacity: 0;
+      infinite linear;
+    opacity: 1;
     pointer-events: none;
-    font-weight: 900;
+    perspective: 100px;
   }
 
   .confetti::before {
@@ -124,9 +123,9 @@
     color: var(--color);
     background: var(--background-color);
     background-size: contain;
-    transform: skew(var(--skew)) rotate3d(var(--full-rotation));
+    transform: rotate3d(var(--full-rotation));
     animation: rotate var(--transition-duration) var(--transition-delay)
-      var(--transition-iteration-count) linear;
+      infinite linear;
   }
 
   @media (prefers-reduced-motion) {

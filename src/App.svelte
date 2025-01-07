@@ -118,7 +118,7 @@
             y={[0, 0.1]}
             delay={[0, 2000]}
             duration={6000}
-            amount={400}
+            amount={500}
             fallDistance="100vh"
             colorArray={[
         "var(--orange)",
