@@ -69,6 +69,7 @@
       rotated = false;
     }, 500);
     answer = [];
+    showHints = false;
   }
 </script>
 
