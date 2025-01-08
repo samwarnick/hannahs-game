@@ -14,16 +14,23 @@
 
 <div class="question-wrapper">
   <div class="emoji">{question.emoji}</div>
-  <div class="answer-blocks" class:incorrect={gameState === "incorrect"}>
+  <div
+          class="answer-blocks"
+          class:correct={gameState === "completed"}
+          class:incorrect={gameState === "incorrect"}
+  >
     {#each wordCharacters as c, i}
       <div class="answer-block-wrapper">
         <div class="sizer" aria-hidden="true">w</div>
         {#if answer[i] === c}
-          <div class="answer-block correct" transition:fade={{duration: 200}}>
+          <div class="answer-block correct" transition:fade={{ duration: 200 }}>
             <span transition:scale>{c}</span>
           </div>
         {:else if !!answer[i] && answer[i] !== c}
-          <div class="answer-block incorrect" transition:fade={{duration: 200}}>
+          <div
+                  class="answer-block incorrect"
+                  transition:fade={{ duration: 200 }}
+          >
             <span transition:scale>{answer[i]}</span>
           </div>
         {/if}
@@ -31,7 +38,6 @@
     {/each}
   </div>
 </div>
-
 
 <style>
   @keyframes shake {
@@ -55,6 +61,18 @@
     }
   }
 
+  @keyframes grow {
+    0% {
+      scale: 1;
+    }
+    50% {
+      scale: 1.2;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+
   .question-wrapper {
     display: flex;
     flex-direction: column;
@@ -63,7 +81,8 @@
     gap: 16px;
   }
 
-  .emoji, .answer-blocks {
+  .emoji,
+  .answer-blocks {
     display: flex;
     justify-content: center;
     gap: 4px;
@@ -79,10 +98,18 @@
     animation-name: shake;
     animation-duration: 500ms;
     animation-iteration-count: 1;
+    animation-timing-function: cubic-bezier(.5, .75, .75, 1.25);
+  }
+
+  .answer-blocks.correct {
+    animation-name: grow;
+    animation-duration: 500ms;
+    animation-iteration-count: 1;
+    animation-timing-function: cubic-bezier(.5, .75, .75, 1.25);
   }
 
   .answer-block-wrapper {
-    background-color: light-dark(#F2F2F7, #48484A);
+    background-color: light-dark(#f2f2f7, #48484a);
     border-radius: 12px;
     position: relative;
     font-size: 60px;
@@ -91,7 +118,7 @@
     transition: background-color ease 0.3s;
 
     .answer-block {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       justify-content: center;
@@ -121,7 +148,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      transition: opacity ease .3s;
+      transition: opacity ease 0.3s;
 
       &.hidden {
         opacity: 0;
