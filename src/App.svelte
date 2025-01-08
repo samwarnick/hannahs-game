@@ -83,7 +83,7 @@
   </header>
 
   <div class="game-wrapper">
-    <Question question={currentQuestion} {answer}/>
+    <Question question={currentQuestion} {answer} {gameState}/>
     <div class="completion" style:opacity={gameState === "completed" ? 1 : 0}>
       <p>Good Job!</p>
       <div class="actions">

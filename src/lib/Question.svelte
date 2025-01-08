@@ -5,15 +5,16 @@
   interface Props {
     question: Question;
     answer: string[];
+    gameState: "in-progress" | "completed" | "incorrect";
   }
 
-  let {question, answer}: Props = $props();
+  let {question, answer, gameState}: Props = $props();
   let wordCharacters = $derived(question.word.split(""));
 </script>
 
 <div class="question-wrapper">
   <div class="emoji">{question.emoji}</div>
-  <div class="answer-blocks">
+  <div class="answer-blocks" class:incorrect={gameState === "incorrect"}>
     {#each wordCharacters as c, i}
       <div class="answer-block-wrapper">
         <div class="sizer" aria-hidden="true">w</div>
@@ -33,6 +34,27 @@
 
 
 <style>
+  @keyframes shake {
+    0% {
+      translate: 0;
+    }
+    20% {
+      translate: 5px;
+    }
+    40% {
+      translate: -5px;
+    }
+    60% {
+      translate: 5px;
+    }
+    80% {
+      translate: -5px;
+    }
+    100% {
+      translate: 0;
+    }
+  }
+
   .question-wrapper {
     display: flex;
     flex-direction: column;
@@ -51,6 +73,12 @@
 
   .emoji {
     font-size: 100px;
+  }
+
+  .answer-blocks.incorrect {
+    animation-name: shake;
+    animation-duration: 500ms;
+    animation-iteration-count: 1;
   }
 
   .answer-block-wrapper {
