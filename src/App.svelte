@@ -88,11 +88,11 @@
       <p>Good Job!</p>
       <div class="actions">
         {#if !!navigator.canShare}
-          <button aria-label="Share" onclick={share}>
+          <button aria-label="Share" onclick={share} disabled={gameState !== "completed"}>
             <span class="icon share-icon"></span>
           </button>
         {/if}
-        <button aria-label="Try Again" onclick={reset} class:rotated>
+        <button aria-label="Try Again" onclick={reset} class:rotated disabled={gameState !== "completed"}>
           <span class="icon undo-icon"></span>
         </button>
       </div>
@@ -199,6 +199,7 @@
       rotate: 0;
       transition: rotate 500ms ease-in,
       scale 200ms ease-out;
+      -webkit-tap-highlight-color: transparent;
 
       &:active {
         scale: 0.8;
