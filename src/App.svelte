@@ -118,7 +118,7 @@
     <InfiniteConfetti
             x={[-5, 5]}
             y={[0, 0.1]}
-            delay={[0, 2000]}
+            delay={[0, 5000]}
             duration={6000}
             amount={500}
             fallDistance="100vh"

@@ -2,7 +2,7 @@
   import {fade} from "svelte/transition";
 
   let {
-    size = 10,
+    size = 15,
     x = [-0.5, 0.5],
     y = [0.25, 1],
     duration = 2000,
@@ -58,6 +58,7 @@
   .confetti-holder {
     position: relative;
     font-weight: 900;
+    font-size: 1.5em;
   }
 
   @keyframes rotate {
