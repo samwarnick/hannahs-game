@@ -64,12 +64,15 @@
   @keyframes grow {
     0% {
       scale: 1;
+      rotate: 0deg;
     }
     50% {
       scale: 1.2;
+      rotate: 2deg;
     }
     100% {
       scale: 1;
+      rotate: 0deg;
     }
   }
 
