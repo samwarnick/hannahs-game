@@ -20,7 +20,7 @@
           class:incorrect={gameState === "incorrect"}
   >
     {#each wordCharacters as c, i}
-      <div class="answer-block-wrapper">
+      <div class="answer-block-wrapper" style:--animation-delay={wordCharacters.length - 1 - i}>
         <div class="sizer" aria-hidden="true">w</div>
         {#if answer[i] === c}
           <div class="answer-block correct" transition:fade={{ duration: 200 }}>
@@ -61,18 +61,15 @@
     }
   }
 
-  @keyframes grow {
+  @keyframes bounce {
     0% {
-      scale: 1;
-      rotate: 0deg;
+      translate: 0;
     }
     50% {
-      scale: 1.2;
-      rotate: 2deg;
+      translate: 0 -10px;
     }
     100% {
-      scale: 1;
-      rotate: 0deg;
+      translate: 0;
     }
   }
 
@@ -104,10 +101,11 @@
     animation-timing-function: cubic-bezier(.5, .75, .75, 1.25);
   }
 
-  .answer-blocks.correct {
-    animation-name: grow;
+  .answer-blocks.correct .answer-block-wrapper {
+    animation-name: bounce;
     animation-duration: 500ms;
     animation-iteration-count: 1;
+    animation-delay: calc(var(--animation-delay) * 100ms);
     animation-timing-function: cubic-bezier(.5, .75, .75, 1.25);
   }
 

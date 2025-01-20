@@ -13,11 +13,12 @@
   const {keyPressed, hintCharacters = []}: Props = $props();
 </script>
 
-<div class="keyboard">
+<div class="keyboard" aria-label="Game Keyboard">
   {#each keyRows as row}
     <div class="row">
       {#each row as key}
         <button
+                aria-label={key === "del" ? "Delete" : `Add ${key.toUpperCase()}`}
                 class="key"
                 class:hint={hintCharacters.includes(key)}
                 class:wide={key === "del"}
