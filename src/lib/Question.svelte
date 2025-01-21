@@ -13,7 +13,7 @@
 </script>
 
 <div class="question-wrapper">
-  <div class="emoji">{question.emoji}</div>
+  <div class="emoji" class:dance={gameState === "completed"}>{question.emoji}</div>
   <div
           class="answer-blocks"
           class:correct={gameState === "completed"}
@@ -73,6 +73,21 @@
     }
   }
 
+  @keyframes emojiDance {
+    0%, 50%, 100% {
+      transform: translateY(0) scale(1, 1) rotate(0deg);
+    }
+    12.5%, 37.5%, 62.5%, 87.5% {
+      transform: translateY(5px) scale(1, 0.7) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-50px) scale(1, 1.1) rotate(10deg);
+    }
+    75% {
+      transform: translateY(-50px) scale(1, 1.1) rotate(-10deg);
+    }
+  }
+
   .question-wrapper {
     display: flex;
     flex-direction: column;
@@ -92,6 +107,14 @@
 
   .emoji {
     font-size: 100px;
+    transform-origin: bottom;
+    transition: transform 0.2s ease-out;
+  }
+
+  .dance {
+    animation-name: emojiDance;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
   }
 
   .answer-blocks.incorrect {
