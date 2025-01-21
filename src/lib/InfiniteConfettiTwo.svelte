@@ -104,9 +104,9 @@
             style:--rotation-xyz={`${randomBetween(0, 1)} ${randomBetween(0, 1)} ${randomBetween(0, 1)}`}
             style:--rotation-deg={`${randomBetween(0, 360)}deg`}
             style:--rotation-speed={randomBetween(1, 3)}
-            style:--fall-speed={randomBetween(3, 5)}
-            style:--translate-x={`${randomBetween(0, 100)}vw`}
-            style:--x-drift={`${randomBetween(-5, 5)}vw`}
+            style:--fall-speed={_burst ? randomBetween(2, 4) : randomBetween(3, 5)}
+            style:--translate-x={`${x}vw`}
+            style:--x-drift={`${_burst ? (x - 50) * 4 : randomBetween(-5, 5)}vw`}
             style:--color={getColor()}
             onanimationend={() =>
         (confetti = confetti.filter(({ id }) => c.id !== id))}
