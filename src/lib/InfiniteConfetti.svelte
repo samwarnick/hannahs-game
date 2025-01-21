@@ -86,7 +86,7 @@
     }
     _burstTimeout = window.setTimeout(() => {
       _burst = false;
-    }, 300);
+    }, 200);
   }
 </script>
 
@@ -151,7 +151,7 @@
     translate: var(--translate-x) -50px;
     rotate: var(--full-rotation);
     animation: rotate calc(var(--rotation-speed) * 1s) ease-in infinite,
-    translate calc(var(--fall-speed) * 1s) ease-out;
+    translate calc(var(--fall-speed) * 1s) cubic-bezier(0, .19, .3, .45);
     position: absolute;
     color: var(--color);
     font-size: 20px;
