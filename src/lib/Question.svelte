@@ -10,10 +10,27 @@
 
   let {question, answer, gameState}: Props = $props();
   let wordCharacters = $derived(question.word.split(""));
+  let emoji: HTMLElement | null = $state(null)
+
+  $effect.pre(() => {
+    if (emoji && gameState !== "completed") {
+      const style = getComputedStyle(emoji);
+      const matrix = new DOMMatrixReadOnly(style.transform);
+      const translateY = matrix.m42;
+      const scaleY = matrix.m22;
+      const rotate = Math.atan2(matrix.m21, matrix.m11) * (180 / Math.PI);
+      emoji.style.transform = `translateY(${translateY}px) scaleY(${scaleY}) rotate(${-rotate}deg)`;
+      requestAnimationFrame(() => {
+        if (emoji) {
+          emoji.style.transform = `translateY(0) scale(1, 1) rotate(0deg)`;
+        }
+      })
+    }
+  })
 </script>
 
 <div class="question-wrapper">
-  <div class="emoji" class:dance={gameState === "completed"}>{question.emoji}</div>
+  <div class="emoji" class:dance={gameState === "completed"} bind:this={emoji}>{question.emoji}</div>
   <div
           class="answer-blocks"
           class:correct={gameState === "completed"}
@@ -108,7 +125,7 @@
   .emoji {
     font-size: 100px;
     transform-origin: bottom;
-    transition: transform 0.2s ease-out;
+    transition: transform .2s ease-out;
   }
 
   .dance {

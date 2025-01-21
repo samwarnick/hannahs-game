@@ -208,7 +208,7 @@
       scale 200ms ease-out;
       -webkit-tap-highlight-color: transparent;
 
-      &:active {
+      &:active, &:focus {
         scale: 0.8;
       }
 
