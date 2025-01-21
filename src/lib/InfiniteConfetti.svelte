@@ -17,7 +17,7 @@
 
   const {
     disableForReducedMotion = true,
-    birthRate = 15,
+    birthRate = 8,
     colorArray,
     shapeArray,
   }: Props = $props();
@@ -50,7 +50,7 @@
           confetti.push({
             type: getShape(),
             id: new Date(),
-            burst: _burst,
+            burst: $state.snapshot(_burst),
           });
         }
 
@@ -59,8 +59,16 @@
 
       rid = requestAnimationFrame(createParticles);
     });
+    let iid = setInterval(() => {
+      const now = new Date().getTime();
+      confetti = confetti.filter((c) => {
+        const diff = Math.abs(c.id.getTime() - now) / 1000;
+        return diff < 5;
+      });
+    }, 5000);
     return () => {
       cancelAnimationFrame(rid);
+      clearInterval(iid)
       document.removeEventListener("visibilitychange", visibilityChange);
     };
   });
@@ -108,8 +116,6 @@
             style:--translate-x={`${x}vw`}
             style:--x-drift={`${_burst ? (x - 50) * 4 : randomBetween(-5, 5)}vw`}
             style:--color={getColor()}
-            onanimationend={() =>
-        (confetti = confetti.filter(({ id }) => c.id !== id))}
     >
       {#if c.type !== "square"}
         {c.type}
@@ -146,20 +152,22 @@
 
   .confetti {
     --full-rotation: var(--rotation-xyz) var(--rotation-deg);
-    height: 16px;
-    width: 16px;
-    translate: var(--translate-x) -50px;
+    height: 20px;
+    width: 20px;
+    translate: var(--translate-x) -50px 0px;
     rotate: var(--full-rotation);
-    animation: rotate calc(var(--rotation-speed) * 1s) ease-in infinite,
-    translate calc(var(--fall-speed) * 1s) cubic-bezier(0, .19, .3, .45);
+    animation: rotate calc(var(--rotation-speed) * 1s) linear infinite,
+    translate calc(var(--fall-speed) * 1s) cubic-bezier(0, 0.19, 0.3, 0.45);
     position: absolute;
     color: var(--color);
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 900;
+    line-height: 0.8;
   }
 
   .square {
     background-color: var(--color);
+    scale: 0.8;
   }
 
   @media (prefers-reduced-motion) {

@@ -58,9 +58,12 @@
 
   async function share() {
     const squares = new Array(currentQuestion.word.length).fill("🟩").join("");
-    await navigator.share({
-      text: `Hannah's Game #${dayOfYear}\n${currentQuestion.emoji} ${squares}`,
-    });
+    try {
+      await navigator.share({
+        text: `Hannah's Game #${dayOfYear}\n${currentQuestion.emoji} ${squares}`,
+      });
+    } catch (error) {
+    }
   }
 
   function reset() {
@@ -127,7 +130,7 @@
 >
   {#if gameState === "completed"}
     <InfiniteConfetti
-            shapeArray={["square", ...wordArray, currentQuestion.emoji]}
+            shapeArray={["square", "square", ...wordArray, currentQuestion.emoji]}
             colorArray={[
         "var(--orange)",
         "var(--green)",
