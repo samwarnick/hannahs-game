@@ -87,7 +87,7 @@
   <div class="game-wrapper">
     <Question question={currentQuestion} {answer} {gameState}/>
     <div class="completion" style:opacity={gameState === "completed" ? 1 : 0}>
-      <p onclick={() => confetti.burst()}>Good Job!</p>
+      <button class="confetti-trigger" onclick={() => confetti.burst()}>Good Job!</button>
       <div class="actions">
         {#if !!navigator.canShare}
           <button
@@ -153,10 +153,6 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-
-    img {
-      border-radius: 12px;
-    }
   }
 
   .show-hints {
@@ -184,7 +180,9 @@
     font-weight: 900;
     transition: opacity 300ms ease-in;
 
-    p {
+    .confetti-trigger {
+      font-family: var(--font);
+      font-weight: 900;
       margin: 0;
       margin-block: 40px;
       background: linear-gradient(
