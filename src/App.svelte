@@ -1,10 +1,10 @@
 <script lang="ts">
   import Keyboard from "./lib/Keyboard.svelte";
   import Question from "./lib/Question.svelte";
-  import InfiniteConfetti from "./lib/InfiniteConfetti.svelte";
   import {QUESTIONS} from "./lib/questions";
   import {getDayOfYear} from "./dates";
   import {onMount} from "svelte";
+  import InfiniteConfettiTwo from "./lib/InfiniteConfettiTwo.svelte";
 
   let dayOfYear = getDayOfYear();
   let currentQuestion = $state(QUESTIONS[dayOfYear]);
@@ -71,6 +71,8 @@
     answer = [];
     showHints = false;
   }
+
+  let confetti: InfiniteConfettiTwo
 </script>
 
 <main>
@@ -85,14 +87,23 @@
   <div class="game-wrapper">
     <Question question={currentQuestion} {answer} {gameState}/>
     <div class="completion" style:opacity={gameState === "completed" ? 1 : 0}>
-      <p>Good Job!</p>
+      <p onclick={() => confetti.burst()}>Good Job!</p>
       <div class="actions">
         {#if !!navigator.canShare}
-          <button aria-label="Share" onclick={share} disabled={gameState !== "completed"}>
+          <button
+                  aria-label="Share"
+                  onclick={share}
+                  disabled={gameState !== "completed"}
+          >
             <span class="icon share-icon"></span>
           </button>
         {/if}
-        <button aria-label="Try Again" onclick={reset} class:rotated disabled={gameState !== "completed"}>
+        <button
+                aria-label="Try Again"
+                onclick={reset}
+                class:rotated
+                disabled={gameState !== "completed"}
+        >
           <span class="icon undo-icon"></span>
         </button>
       </div>
@@ -107,32 +118,44 @@
  position: fixed;
  top: -50px;
  left: 0;
- height: 100vh;
+ height: calc(100vh + 100px);
  width: 100vw;
  display: flex;
  justify-content: center;
  overflow: hidden;
  pointer-events: none;"
 >
-  {#if gameState === "completed"}
-    <InfiniteConfetti
-            x={[-5, 5]}
-            y={[0, 0.1]}
-            delay={[0, 5000]}
-            duration={6000}
-            amount={500}
-            fallDistance="100vh"
-            colorArray={[
-        "var(--orange)",
-        "var(--green)",
-        "var(--yellow)",
-        "var(--cyan)",
-        "var(--purple)",
-        "var(--pink)",
-      ]}
-            shapeArray={["", ...wordArray, currentQuestion.emoji]}
-    />
-  {/if}
+  <!--{#if gameState === "completed"}-->
+  <!--    <InfiniteConfetti-->
+  <!--            x={[-5, 5]}-->
+  <!--            y={[0, 0.1]}-->
+  <!--            delay={[0, 5000]}-->
+  <!--            duration={6000}-->
+  <!--            amount={500}-->
+  <!--            fallDistance="100vh"-->
+  <!--            colorArray={[-->
+  <!--        "var(&#45;&#45;orange)",-->
+  <!--        "var(&#45;&#45;green)",-->
+  <!--        "var(&#45;&#45;yellow)",-->
+  <!--        "var(&#45;&#45;cyan)",-->
+  <!--        "var(&#45;&#45;purple)",-->
+  <!--        "var(&#45;&#45;pink)",-->
+  <!--      ]}-->
+  <!--            shapeArray={["", ...wordArray, currentQuestion.emoji]}-->
+  <!--    />-->
+  <InfiniteConfettiTwo
+          shapeArray={["square", ...wordArray, currentQuestion.emoji]}
+          colorArray={[
+      "var(--orange)",
+      "var(--green)",
+      "var(--yellow)",
+      "var(--cyan)",
+      "var(--purple)",
+      "var(--pink)",
+    ]}
+          bind:this={confetti}
+  ></InfiniteConfettiTwo>
+  <!--{/if}-->
 </div>
 
 <style>
