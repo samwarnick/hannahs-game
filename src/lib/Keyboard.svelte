@@ -4,6 +4,7 @@
     ["a", "s", "d", "f", "g", "h", "j", "k", "l"],
     ["z", "x", "c", "v", "b", "n", "m", "del"],
   ];
+  const validKeys = keyRows.flatMap((r) => r);
 
   interface Props {
     keyPressed: (key: string) => void;
@@ -11,7 +12,17 @@
   }
 
   const {keyPressed, hintCharacters = []}: Props = $props();
+
+  function onkeydown(event: KeyboardEvent) {
+    const key = event.key === "Backspace" ? "del" : event.key;
+    if (validKeys.includes(key)) {
+      event.preventDefault();
+      keyPressed(key);
+    }
+  }
 </script>
+
+<svelte:window {onkeydown}/>
 
 <div class="keyboard" aria-label="Game Keyboard">
   {#each keyRows as row}
@@ -24,14 +35,14 @@
                 class:wide={key === "del"}
                 onclick={() => {
             keyPressed(key);
-          }}>
-          {#if key === 'del'}
+          }}
+        >
+          {#if key === "del"}
             <span class="icon backspace-icon"></span>
           {:else}
             {key}
           {/if}
-        </button
-        >
+        </button>
       {/each}
     </div>
   {/each}
@@ -58,7 +69,7 @@
 
   .key {
     font-family: var(--font);
-    background-color: light-dark(#F2F2F7, #48484A);
+    background-color: light-dark(#f2f2f7, #48484a);
     color: light-dark(black, white);
     border: none;
     padding: 0.5em;
@@ -94,7 +105,7 @@
     }
 
     &:after {
-      content: '';
+      content: "";
       position: absolute;
       inset: 0;
       border: 2px solid #4ade80;
