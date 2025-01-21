@@ -75,7 +75,7 @@
     showHints = false;
   }
 
-  let confetti: InfiniteConfetti;
+  let confetti: InfiniteConfetti | null = $state(null);
 </script>
 
 <main>
@@ -90,7 +90,7 @@
   <div class="game-wrapper">
     <Question question={currentQuestion} {answer} {gameState}/>
     <div class="completion" style:opacity={gameState === "completed" ? 1 : 0}>
-      <button class="confetti-trigger" onclick={() => confetti.burst()}>Good Job!</button>
+      <button class="confetti-trigger" onclick={() => confetti?.burst()}>Good Job!</button>
       <div class="actions">
         {#if !!navigator.canShare}
           <button

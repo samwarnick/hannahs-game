@@ -24,8 +24,8 @@
 
   let lastUpdated = new Date().getTime();
   let outstandingConfetti = 0;
-  let _burst = false;
-  let _burstTimeout: number | undefined;
+  let inBurstMode = $state(false);
+  let burstTimeout: number | undefined;
   let confetti: Confetti[] = $state([]);
   let paused = $state(false);
 
@@ -40,7 +40,7 @@
       const currentTime = new Date().getTime();
       const delta = currentTime - lastUpdated;
       lastUpdated = currentTime;
-      let birthRateModifier = _burst ? 10 : confetti.length < 30 ? 2 : 1;
+      let birthRateModifier = inBurstMode ? 10 : confetti.length < 30 ? 2 : 1;
       outstandingConfetti += (birthRate * delta * birthRateModifier) / 1000;
 
       if (outstandingConfetti >= 1) {
@@ -50,7 +50,7 @@
           confetti.push({
             type: getShape(),
             id: new Date(),
-            burst: $state.snapshot(_burst),
+            burst: $state.snapshot(inBurstMode),
           });
         }
 
@@ -88,12 +88,12 @@
   }
 
   export function burst() {
-    _burst = true;
-    if (_burstTimeout) {
-      clearTimeout(_burstTimeout);
+    inBurstMode = true;
+    if (burstTimeout) {
+      clearTimeout(burstTimeout);
     }
-    _burstTimeout = window.setTimeout(() => {
-      _burst = false;
+    burstTimeout = window.setTimeout(() => {
+      inBurstMode = false;
     }, 200);
   }
 </script>
@@ -107,14 +107,15 @@
 >
   {#each confetti as c (c.id)}
     {@const x = c.burst ? randomBetween(40, 60) : randomBetween(0, 100)}
+    {@const burst = c.burst }
     <div
             class="confetti {c.type}"
             style:--rotation-xyz={`${randomBetween(0, 1)} ${randomBetween(0, 1)} ${randomBetween(0, 1)}`}
             style:--rotation-deg={`${randomBetween(0, 360)}deg`}
             style:--rotation-speed={randomBetween(1, 3)}
-            style:--fall-speed={_burst ? randomBetween(2, 4) : randomBetween(3, 5)}
+            style:--fall-speed={burst ? randomBetween(2, 4) : randomBetween(3, 5)}
             style:--translate-x={`${x}vw`}
-            style:--x-drift={`${_burst ? (x - 50) * 4 : randomBetween(-5, 5)}vw`}
+            style:--x-drift={`${burst ? (x - 50) * 4 : randomBetween(-5, 5)}vw`}
             style:--color={getColor()}
     >
       {#if c.type !== "square"}

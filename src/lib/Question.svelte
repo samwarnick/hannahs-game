@@ -165,18 +165,5 @@
       padding: 10px;
       opacity: 0;
     }
-
-    .answer-character {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: opacity ease 0.3s;
-
-      &.hidden {
-        opacity: 0;
-      }
-    }
   }
 </style>
