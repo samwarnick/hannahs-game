@@ -1,22 +1,74 @@
 <script lang="ts">
   import {fade} from "svelte/transition";
+  import {onMount} from "svelte";
 
-  let {
-    size = 15,
-    x = [-0.5, 0.5],
-    y = [0.25, 1],
-    duration = 2000,
-    delay = [0, 50],
-    colorArray = [],
-    shapeArray = [],
-    amount = 50,
-    fallDistance = "100px",
-    xSpread = 0.15,
-    disableForReducedMotion = false,
-  } = $props();
+  interface Props {
+    disableForReducedMotion?: boolean;
+    birthRate?: number;
+    shapeArray: string[];
+    colorArray: string[];
+  }
+
+  interface Confetti {
+    type: "square" | string;
+    id: Date;
+    burst: boolean;
+  }
+
+  const {
+    disableForReducedMotion = true,
+    birthRate = 15,
+    colorArray,
+    shapeArray,
+  }: Props = $props();
+
+  let lastUpdated = new Date().getTime();
+  let outstandingConfetti = 0;
+  let _burst = false;
+  let _burstTimeout: number | undefined;
+  let confetti: Confetti[] = $state([]);
+  let paused = $state(false);
 
   function randomBetween(min: number, max: number) {
     return Math.random() * (max - min) + min;
+  }
+
+  onMount(() => {
+    document.addEventListener("visibilitychange", visibilityChange);
+
+    let rid = requestAnimationFrame(function createParticles() {
+      const currentTime = new Date().getTime();
+      const delta = currentTime - lastUpdated;
+      lastUpdated = currentTime;
+      let birthRateModifier = _burst ? 10 : confetti.length < 30 ? 2 : 1;
+      outstandingConfetti += (birthRate * delta * birthRateModifier) / 1000;
+
+      if (outstandingConfetti >= 1) {
+        let confettiToCreate = outstandingConfetti;
+
+        for (let i = 0; i < Math.floor(confettiToCreate); i++) {
+          confetti.push({
+            type: getShape(),
+            id: new Date(),
+            burst: _burst,
+          });
+        }
+
+        outstandingConfetti -= Math.floor(confettiToCreate);
+      }
+
+      rid = requestAnimationFrame(createParticles);
+    });
+    return () => {
+      cancelAnimationFrame(rid);
+      document.removeEventListener("visibilitychange", visibilityChange);
+    };
+  });
+
+  function visibilityChange() {
+    if (document.visibilityState === "visible") {
+      lastUpdated = new Date().getTime();
+    }
   }
 
   function getColor() {
@@ -26,113 +78,97 @@
   function getShape() {
     return shapeArray[Math.round(Math.random() * (shapeArray.length - 1))];
   }
+
+  export function burst() {
+    _burst = true;
+    if (_burstTimeout) {
+      clearTimeout(_burstTimeout);
+    }
+    _burstTimeout = window.setTimeout(() => {
+      _burst = false;
+    }, 300);
+  }
 </script>
 
-<div class="confetti-holder" class:reduced-motion={disableForReducedMotion} transition:fade={{duration: 200}}>
-  {#each { length: amount } as _}
-    {@const shape = getShape()}
+<div
+        class="confetti-holder"
+        class:reduced-motion={disableForReducedMotion}
+        class:paused
+        transition:fade={{ duration: 200 }}
+        aria-hidden="true"
+>
+  {#each confetti as c (c.id)}
+    {@const x = c.burst ? randomBetween(40, 60) : randomBetween(0, 100)}
     <div
-      class="confetti"
-      style="
-      --fall-distance: {fallDistance};
-      --size: {size}px;
-      --color: {getColor()};
-      --background-color: {!shape && getColor()};
-      --rotation-xyz: {randomBetween(-10, 10)}, {randomBetween(
-        -10,
-        10,
-      )}, {randomBetween(-10, 10)};
-      --rotation-deg: {randomBetween(0, 360)}deg;
-      --translate-y-multiplier: {randomBetween(y[0], y[1])};
-      --translate-x-multiplier: {randomBetween(x[0], x[1])};
-      --scale: {0.1 * randomBetween(4, 12)};
-      --transition-duration: {`calc(${duration}ms * var(--scale))`};
-      --transition-delay: {randomBetween(delay[0], delay[1])}ms;
-      --x-spread: {1 - xSpread}"
-      data-content={shape}
-    ></div>
+            class="confetti {c.type}"
+            style:--rotation-xyz={`${randomBetween(0, 1)} ${randomBetween(0, 1)} ${randomBetween(0, 1)}`}
+            style:--rotation-deg={`${randomBetween(0, 360)}deg`}
+            style:--rotation-speed={randomBetween(1, 3)}
+            style:--fall-speed={_burst ? randomBetween(2, 4) : randomBetween(3, 5)}
+            style:--translate-x={`${x}vw`}
+            style:--x-drift={`${_burst ? (x - 50) * 4 : randomBetween(-5, 5)}vw`}
+            style:--color={getColor()}
+            onanimationend={() =>
+        (confetti = confetti.filter(({ id }) => c.id !== id))}
+    >
+      {#if c.type !== "square"}
+        {c.type}
+      {/if}
+    </div>
   {/each}
 </div>
 
 <style>
-  .confetti-holder {
-    position: relative;
-    font-weight: 900;
-    font-size: 1.5em;
-  }
-
   @keyframes rotate {
     0% {
-      transform: rotate3d(var(--full-rotation));
+      rotate: var(--full-rotation);
     }
 
     100% {
-      transform:
-        rotate3d(var(--rotation-xyz), calc(var(--rotation-deg) + 360deg));
+      rotate: var(--rotation-xyz) calc(var(--rotation-deg) + 360deg);
     }
   }
 
   @keyframes translate {
     0% {
-      opacity: 1;
+      translate: var(--translate-x) -50px;
     }
-
-    8% {
-      transform: translateY(calc(var(--translate-y) * 0.95))
-        translateX(calc(var(--translate-x) * (var(--x-spread) * 0.9)));
-      opacity: 1;
-    }
-
-    12% {
-      transform: translateY(var(--translate-y))
-        translateX(calc(var(--translate-x) * (var(--x-spread) * 0.95)));
-      opacity: 1;
-    }
-
-    16% {
-      transform: translateY(var(--translate-y))
-        translateX(calc(var(--translate-x) * var(--x-spread)));
-      opacity: 1;
-    }
-
     100% {
-      transform: translateY(calc(var(--translate-y) + var(--fall-distance)))
-        translateX(var(--translate-x));
-      opacity: 0;
+      translate: calc(var(--translate-x) + var(--x-drift)) calc(100vh + 150px);
     }
+  }
+
+  .confetti-holder {
+    position: relative;
+    width: 100%;
+    perspective: 500px;
   }
 
   .confetti {
-    --translate-y: calc(-200px * var(--translate-y-multiplier));
-    --translate-x: calc(200px * var(--translate-x-multiplier));
+    --full-rotation: var(--rotation-xyz) var(--rotation-deg);
+    height: 16px;
+    width: 16px;
+    translate: var(--translate-x) -50px;
+    rotate: var(--full-rotation);
+    animation: rotate calc(var(--rotation-speed) * 1s) ease-in infinite,
+    translate calc(var(--fall-speed) * 1s) ease-out;
     position: absolute;
-    height: calc(var(--size) * var(--scale));
-    width: calc(var(--size) * var(--scale));
-    animation: translate var(--transition-duration) var(--transition-delay)
-      infinite linear;
-    opacity: 1;
-    pointer-events: none;
-    perspective: 100px;
+    color: var(--color);
+    font-size: 20px;
+    font-weight: 900;
   }
 
-  .confetti::before {
-    --full-rotation: var(--rotation-xyz), var(--rotation-deg);
-    content: attr(data-content);
-    display: block;
-    width: 100%;
-    height: 100%;
-    color: var(--color);
-    background: var(--background-color);
-    background-size: contain;
-    transform: rotate3d(var(--full-rotation));
-    animation: rotate var(--transition-duration) var(--transition-delay)
-      infinite linear;
+  .square {
+    background-color: var(--color);
   }
 
   @media (prefers-reduced-motion) {
-    .reduced-motion .confetti,
-    .reduced-motion .confetti::before {
+    .confetti-holder.reduced-motion .confetti {
       animation: none;
     }
+  }
+
+  .confetti-holder.paused .confetti {
+    animation-play-state: paused;
   }
 </style>

@@ -4,7 +4,7 @@
   import {QUESTIONS} from "./lib/questions";
   import {getDayOfYear} from "./dates";
   import {onMount} from "svelte";
-  import InfiniteConfettiTwo from "./lib/InfiniteConfettiTwo.svelte";
+  import InfiniteConfetti from "./lib/InfiniteConfetti.svelte";
 
   let dayOfYear = getDayOfYear();
   let currentQuestion = $state(QUESTIONS[dayOfYear]);
@@ -72,7 +72,7 @@
     showHints = false;
   }
 
-  let confetti: InfiniteConfettiTwo
+  let confetti: InfiniteConfetti;
 </script>
 
 <main>
@@ -125,37 +125,20 @@
  overflow: hidden;
  pointer-events: none;"
 >
-  <!--{#if gameState === "completed"}-->
-  <!--    <InfiniteConfetti-->
-  <!--            x={[-5, 5]}-->
-  <!--            y={[0, 0.1]}-->
-  <!--            delay={[0, 5000]}-->
-  <!--            duration={6000}-->
-  <!--            amount={500}-->
-  <!--            fallDistance="100vh"-->
-  <!--            colorArray={[-->
-  <!--        "var(&#45;&#45;orange)",-->
-  <!--        "var(&#45;&#45;green)",-->
-  <!--        "var(&#45;&#45;yellow)",-->
-  <!--        "var(&#45;&#45;cyan)",-->
-  <!--        "var(&#45;&#45;purple)",-->
-  <!--        "var(&#45;&#45;pink)",-->
-  <!--      ]}-->
-  <!--            shapeArray={["", ...wordArray, currentQuestion.emoji]}-->
-  <!--    />-->
-  <InfiniteConfettiTwo
-          shapeArray={["square", ...wordArray, currentQuestion.emoji]}
-          colorArray={[
-      "var(--orange)",
-      "var(--green)",
-      "var(--yellow)",
-      "var(--cyan)",
-      "var(--purple)",
-      "var(--pink)",
-    ]}
-          bind:this={confetti}
-  ></InfiniteConfettiTwo>
-  <!--{/if}-->
+  {#if gameState === "completed"}
+    <InfiniteConfetti
+            shapeArray={["square", ...wordArray, currentQuestion.emoji]}
+            colorArray={[
+        "var(--orange)",
+        "var(--green)",
+        "var(--yellow)",
+        "var(--cyan)",
+        "var(--purple)",
+        "var(--pink)",
+      ]}
+            bind:this={confetti}
+    ></InfiniteConfetti>
+  {/if}
 </div>
 
 <style>
