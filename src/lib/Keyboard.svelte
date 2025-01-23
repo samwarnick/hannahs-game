@@ -95,8 +95,8 @@
     }
 
     &.hint {
-      color: #16a34a;
-      background: #bbf7d0;
+      background: color-mix(in srgb, var(--green), transparent 70%);
+      color: var(--green);
 
       &:after {
         opacity: 1;
