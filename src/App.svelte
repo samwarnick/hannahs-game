@@ -207,8 +207,9 @@
       transition: rotate 500ms ease-in,
       scale 200ms ease-out;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
 
-      &:active, &:focus {
+      &:active {
         scale: 0.8;
       }
 
@@ -221,5 +222,14 @@
   .actions {
     display: flex;
     gap: 64px;
+  }
+
+  @media screen and (orientation: landscape) {
+    .completion {
+      flex-direction: row;
+      gap: 64px;
+      justify-content: center;
+      align-items: center;
+    }
   }
 </style>

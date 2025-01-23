@@ -53,7 +53,6 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-block: 16px;
     padding-bottom: 72px;
     container: keyboard / inline-size;
     max-width: 450px;
