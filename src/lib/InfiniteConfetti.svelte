@@ -164,6 +164,7 @@
     font-size: 30px;
     font-weight: 900;
     line-height: 0.8;
+    user-select: none;
   }
 
   .square {

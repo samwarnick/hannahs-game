@@ -15,7 +15,8 @@
 
   function onkeydown(event: KeyboardEvent) {
     const key = event.key === "Backspace" ? "del" : event.key;
-    if (validKeys.includes(key)) {
+    const isModified = event.metaKey || event.altKey || event.shiftKey;
+    if (validKeys.includes(key) && !isModified) {
       event.preventDefault();
       keyPressed(key);
     }
