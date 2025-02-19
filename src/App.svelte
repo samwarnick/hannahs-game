@@ -7,7 +7,8 @@
   import InfiniteConfetti from "./lib/InfiniteConfetti.svelte";
 
   let dayOfYear = getDayOfYear();
-  let currentQuestion = $state(QUESTIONS[QUESTIONS.length % dayOfYear]);
+
+  let currentQuestion = $state(QUESTIONS[dayOfYear % QUESTIONS.length]);
   let answer: string[] = $state([]);
   let showHints: boolean = $state(false);
   let rotated: boolean = $state(false);
