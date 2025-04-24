@@ -22,11 +22,35 @@
     }
   });
   let wordArray = $derived(currentQuestion.word.split(""));
-  let hintCharacters: string[] = $derived(showHints ? wordArray : []);
+  let hintCharacters: string[] = $derived.by(() => {
+    if (showHints) {
+      return findRemainingCharacters(wordArray, answer);
+    }
+    return [];
+  });
+
+  function findRemainingCharacters(word: string[], answerSoFar: string[]): string[] {
+    const remaining = [...word];
+
+    for (const char of answerSoFar) {
+      const index = remaining.indexOf(char);
+      if (index !== -1) {
+        remaining.splice(index, 1);
+      }
+    }
+
+    return remaining;
+  }
 
   $effect(() => {
     if (gameState === "completed") {
       localStorage.setItem("lastCompleted", String(dayOfYear));
+    }
+  });
+
+  $effect(() => {
+    if (!showHints) {
+      showExtraHints = false;
     }
   });
 
@@ -82,10 +106,12 @@
 <main>
   <header>
     <!--    <img src="/icon.svg" alt="Hannah" height="64">-->
-    <label class="show-hints">
-      Show Hints
-      <input type="checkbox" switch bind:checked={showHints}/>
-    </label>
+    <div>
+      <label class="show-hints">
+        Show Hints
+        <input type="checkbox" switch bind:checked={showHints}/>
+      </label>
+    </div>
   </header>
 
   <div class="game-wrapper">
@@ -167,6 +193,7 @@
     font-family: var(--font);
     font-weight: 600;
     -webkit-tap-highlight-color: transparent;
+    margin-bottom: 0.5em;
   }
 
   .game-wrapper {
