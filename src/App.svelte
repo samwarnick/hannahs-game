@@ -58,9 +58,8 @@
     if (document.visibilityState === "visible") {
       let previous = localStorage.getItem("lastCompleted");
       if (previous !== String(dayOfYear)) {
-        currentQuestion = QUESTIONS[dayOfYear];
-        answer = [];
         reset();
+        currentQuestion = QUESTIONS[dayOfYear % QUESTIONS.length];
       }
     }
   }
