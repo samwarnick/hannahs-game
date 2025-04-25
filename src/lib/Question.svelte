@@ -37,8 +37,7 @@
           class:incorrect={gameState === "incorrect"}
   >
     {#each wordCharacters as c, i}
-      <div class="answer-block-wrapper" class:has-char={!!answer[i]}
-           style:--animation-delay={wordCharacters.length - 1 - i}>
+      <div class="answer-block-wrapper" style:--animation-delay={wordCharacters.length - 1 - i}>
         <div class="sizer" aria-hidden="true">w</div>
         {#if answer[i] === c}
           <div class="answer-block correct" transition:fade={{ duration: 200 }}>
@@ -165,12 +164,7 @@
       position: absolute;
       background-color: light-dark(#f2f2f7, #48484a);
       transition: opacity 300ms ease-out;
-    }
-
-    &.has-char {
-      &:after {
-        opacity: 0;
-      }
+      z-index: -1;
     }
 
     .answer-block {
@@ -184,17 +178,16 @@
     }
 
     .correct {
-      background: color-mix(in srgb, var(--green), transparent 70%);
+      background: color-mix(in srgb, var(--green), white 70%);
       color: var(--green);
     }
 
     .almost {
-      background: color-mix(in srgb, var(--orange), transparent 70%);
+      background: color-mix(in srgb, var(--orange), white 70%);
       color: var(--orange);
     }
 
     .incorrect {
-      background-color: light-dark(#f2f2f7, #48484a);
       color: color-mix(in srgb, CanvasText, transparent 50%);
     }
 
