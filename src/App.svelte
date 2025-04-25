@@ -48,12 +48,6 @@
     }
   });
 
-  $effect(() => {
-    if (!showHints) {
-      showExtraHints = false;
-    }
-  });
-
   onMount(() => {
     document.addEventListener("visibilitychange", checkForNewQuestion);
     return () =>
@@ -66,6 +60,7 @@
       if (previous !== String(dayOfYear)) {
         currentQuestion = QUESTIONS[dayOfYear];
         answer = [];
+        reset();
       }
     }
   }

@@ -44,11 +44,12 @@
           <div class="answer-block correct" transition:fade={{ duration: 200 }}>
             <span transition:scale>{c}</span>
           </div>
-        {:else if !!answer[i] && answer[i] !== c}
-          <div
-                  class="answer-block incorrect"
-                  transition:fade={{ duration: 200 }}
-          >
+        {:else if wordCharacters.includes(answer[i]) && answer[i] !== c}
+          <div class="answer-block almost" transition:fade={{ duration: 200 }}>
+            <span transition:scale>{answer[i]}</span>
+          </div>
+        {:else if !!answer[i]}
+          <div class="answer-block incorrect" transition:fade={{ duration: 200 }}>
             <span transition:scale>{answer[i]}</span>
           </div>
         {/if}
@@ -187,9 +188,14 @@
       color: var(--green);
     }
 
-    .incorrect {
+    .almost {
       background: color-mix(in srgb, var(--orange), transparent 70%);
       color: var(--orange);
+    }
+
+    .incorrect {
+      background-color: light-dark(#f2f2f7, #48484a);
+      color: color-mix(in srgb, CanvasText, transparent 50%);
     }
 
     .sizer {
